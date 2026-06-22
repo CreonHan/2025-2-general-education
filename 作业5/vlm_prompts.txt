@@ -1,0 +1,65 @@
+# 工业视觉大模型（VLM）对比评测 Prompt 指南
+
+在进行本实验的第二和第三阶段时，请将本目录下的 `sample_industrial_part.png` 输入给不同的视觉-文本大模型（例如：GPT-4o, 文心一言, 豆包等），并依次使用以下 Prompt 集合进行测试和优化。
+
+---
+
+## 阶段一：初始评测 Prompt (Zero-shot Direct Prompt)
+用于测试大模型的原生图像识别和计数能力。
+
+> **Prompt 1 (英文)**:
+> "Analyze this industrial image. Identify the object shown in the image. Count the number of circular holes or circular shapes you can find on it, and describe their approximate locations."
+>
+> **Prompt 1 (中文)**:
+> "分析这张工业图像。请识别出图像中的物体是什么。数一下你在上面能找到多少个圆形孔洞或圆形轮廓，并描述它们的大致位置。"
+
+### 常见错误分析：
+- 许多 VLM 在数圆形时会产生“数量幻觉”，可能会数错螺栓孔的数量（例如把 4 个数成 3 个或 5 个）。
+- VLM 难以区分法兰盘的“同心外圆轮廓”与实际的“通孔”。
+- 无法给出准确的像素级坐标，只能用“上方”、“中心”等模糊词汇描述。
+
+---
+
+## 阶段二：提示词优化 Prompt (Prompt Tuning & Structured Output)
+如果模型在第一阶段回答有误，请改用以下经过优化的提示词（融合了链式思考 CoT、属性区分与 JSON 格式约束）。
+
+> **Prompt 2 (英文)**:
+> "You are an expert in industrial quality control and computer vision. Please analyze the provided image step-by-step:
+> 1. Identify the industrial component and its primary material/texture.
+> 2. List and categorize all circular features by type (e.g., outer rim, central large hole, minor bolt holes).
+> 3. For each category, count the exact number of circles. Double check your count by scanning from top to bottom, left to right.
+> 
+> Please output your analysis in the following JSON format:
+> {
+>   "component_type": "name of the component",
+>   "outer_rim_circles": { "count": 1, "description": "..." },
+>   "central_hole_circles": { "count": 1, "description": "..." },
+>   "bolt_holes": { "count": 4, "description": "..." }
+> }"
+>
+> **Prompt 2 (中文)**:
+> "你是一位工业质量控制与计算机视觉专家。请按照以下步骤分析提供的图像：
+> 1. 识别该工业零部件的名称及其主要的材质/外观特征。
+> 2. 对图中的圆形特征进行分类（例如：法兰盘外边缘圆、中心主大孔、周围小螺栓孔）。
+> 3. 分类计算每种圆形的精确数量。在计数时，请按照从上到下、从左到右的顺序逐一清点，避免重复和遗漏。
+> 
+> 请将分析结果以 JSON 格式输出，结构如下：
+> {
+>   "component_type": "零部件名称",
+>   "outer_rim_circles": { "count": 数值, "description": "外边缘圆描述" },
+>   "central_hole_circles": { "count": 数值, "description": "中心孔描述" },
+>   "bolt_holes": { "count": 数值, "description": "螺栓孔数量与描述" }
+> }"
+
+---
+
+## 阶段三：多模型对比评测记录表
+在实验报告中，建议使用以下表格记录不同大模型的表现：
+
+| 模型名称 | 是否正确识别工件 (法兰盘) | 螺栓孔计数 (标准值: 4个) | 中心大孔识别 | 是否需要修改 Prompt | 优点与局限性总结 |
+|---|---|---|---|---|---|
+| **GPT-4o** | | | | | |
+| **文心一言 (Ernie)** | | | | | |
+| **豆包 (Doubao)** | | | | | |
+
+*（注：在撰写实验报告时，你可以截图展示不同模型的对话框和它们在图片上做标记的输出，以充实报告内容）*

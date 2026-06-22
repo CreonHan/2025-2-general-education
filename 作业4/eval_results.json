@@ -1,0 +1,112 @@
+{
+  "run_metadata": {
+    "mode": "local_session_model",
+    "model_name": "GPT-5.5",
+    "generation_mode": "direct_model_inference",
+    "generated_date": "2026-06-19",
+    "sample_count": 3,
+    "note": "模型预测与标准答案分离保存，评分脚本独立计算各项指标。"
+  },
+  "experiments": [
+    {
+      "summary": {
+        "prompt_scheme": "Direct (Zero-shot)",
+        "evaluated_samples": 3,
+        "syndrome_accuracy": 1.0,
+        "average_info_extraction_f1": null,
+        "average_pathogenesis_f1": null
+      },
+      "detail_results": [
+        {
+          "case_id": "TCM_001",
+          "patient_text": "患者，女，28岁。最近1周以来出现咳嗽，气粗，痰多而黄且质地黏稠，难以咳出，伴有口发渴想喝水，身热恶风。舌质红，苔薄黄而干，脉浮数。",
+          "gold_syndrome": "风热犯肺证",
+          "pred_syndrome": "风热犯肺证",
+          "syndrome_match": true,
+          "info_f1": null,
+          "patho_f1": null,
+          "pred_details": {
+            "syndrome": "风热犯肺证"
+          }
+        },
+        {
+          "case_id": "TCM_002",
+          "patient_text": "患者，男，53岁。主诉：气短懒言，神疲乏力，经常出汗，动则尤甚，容易感冒。时有咳嗽，咯痰稀白。舌淡苔白，脉弱。",
+          "gold_syndrome": "肺气虚证",
+          "pred_syndrome": "肺气虚证",
+          "syndrome_match": true,
+          "info_f1": null,
+          "patho_f1": null,
+          "pred_details": {
+            "syndrome": "肺气虚证"
+          }
+        },
+        {
+          "case_id": "TCM_003",
+          "patient_text": "患者，女，39岁。大便秘结，数日一行，排便困难。伴口干口臭，喜冷饮，腹胀拒按。小便短黄。舌红，苔黄燥，脉洪数。",
+          "gold_syndrome": "肠胃积热证",
+          "pred_syndrome": "肠胃积热证",
+          "syndrome_match": true,
+          "info_f1": null,
+          "patho_f1": null,
+          "pred_details": {
+            "syndrome": "肠胃积热证"
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "prompt_scheme": "Multi-stage CoT",
+        "evaluated_samples": 3,
+        "syndrome_accuracy": 1.0,
+        "average_info_extraction_f1": 0.8737,
+        "average_pathogenesis_f1": 0.7619
+      },
+      "detail_results": [
+        {
+          "case_id": "TCM_001",
+          "patient_text": "患者，女，28岁。最近1周以来出现咳嗽，气粗，痰多而黄且质地黏稠，难以咳出，伴有口发渴想喝水，身热恶风。舌质红，苔薄黄而干，脉浮数。",
+          "gold_syndrome": "风热犯肺证",
+          "pred_syndrome": "风热犯肺证",
+          "syndrome_match": true,
+          "info_f1": 0.8667,
+          "patho_f1": 0.7087,
+          "pred_details": {
+            "extracted_info": "咳嗽，气粗，痰多色黄、质黏稠且难咯，口渴欲饮，身热恶风，舌质红，苔薄黄而干，脉浮数。",
+            "pathogenesis": "风热之邪侵袭肺卫，肺失宣肃、肺气上逆，故咳嗽气粗；热邪煎灼津液成痰，故痰黄黏稠而难咯；风热在表则身热恶风，热伤津液则口渴欲饮；舌红、苔薄黄干、脉浮数均为风热犯肺之象。",
+            "syndrome": "风热犯肺证"
+          }
+        },
+        {
+          "case_id": "TCM_002",
+          "patient_text": "患者，男，53岁。主诉：气短懒言，神疲乏力，经常出汗，动则尤甚，容易感冒。时有咳嗽，咯痰稀白。舌淡苔白，脉弱。",
+          "gold_syndrome": "肺气虚证",
+          "pred_syndrome": "肺气虚证",
+          "syndrome_match": true,
+          "info_f1": 0.8929,
+          "patho_f1": 0.7519,
+          "pred_details": {
+            "extracted_info": "气短懒言，神疲乏力，自汗且动则加重，容易感冒，咳嗽，咯痰稀白，舌淡苔白，脉弱。",
+            "pathogenesis": "肺气亏虚，宗气不足，故气短懒言、神疲乏力；肺气虚则卫外不固、腠理不密，故自汗且动则尤甚，并容易感冒；肺失宣降，津液输布不利，聚而为痰，故咳嗽、痰稀白；舌淡苔白、脉弱为气虚之征。",
+            "syndrome": "肺气虚证"
+          }
+        },
+        {
+          "case_id": "TCM_003",
+          "patient_text": "患者，女，39岁。大便秘结，数日一行，排便困难。伴口干口臭，喜冷饮，腹胀拒按。小便短黄。舌红，苔黄燥，脉洪数。",
+          "gold_syndrome": "肠胃积热证",
+          "pred_syndrome": "肠胃积热证",
+          "syndrome_match": true,
+          "info_f1": 0.8615,
+          "patho_f1": 0.8252,
+          "pred_details": {
+            "extracted_info": "大便秘结，数日一行且排便困难，口干口臭，喜冷饮，腹胀拒按，小便短黄，舌红苔黄燥，脉洪数。",
+            "pathogenesis": "胃肠积热，热盛灼伤津液，使肠道失于濡润、传导失司，故大便秘结难下；热邪壅滞胃肠、气机不畅，故腹胀拒按；胃热浊气上逆则口干口臭，热盛伤津则喜冷饮、小便短黄；舌红苔黄燥、脉洪数为里实热盛之象。",
+            "syndrome": "肠胃积热证"
+          }
+        }
+      ]
+    }
+  ]
+}

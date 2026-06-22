@@ -1,0 +1,31 @@
+* text=auto
+
+# Documents and archives
+*.pdf binary
+*.doc binary
+*.docx binary
+*.ppt binary
+*.pptx binary
+*.xls binary
+*.xlsx binary
+*.zip binary
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+
+# Audio and video
+*.mp4 binary
+*.mov binary
+*.avi binary
+*.mp3 binary
+*.wav binary
+
+# Other common binary artifacts
+*.npy binary
+*.npz binary
+*.pkl binary
+*.bin binary

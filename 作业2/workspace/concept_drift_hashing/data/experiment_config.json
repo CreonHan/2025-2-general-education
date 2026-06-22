@@ -1,0 +1,24 @@
+{
+  "study_id": "Concept-Drift-Hashing-2026",
+  "title": "Adaptive Binary Hashing under Representation Subspace Drift",
+  "seeds": [7, 19, 43, 71, 101],
+  "code_lengths": [16, 32],
+  "ambient_dimensions": 64,
+  "latent_dimensions": 10,
+  "classes": 20,
+  "phases": 6,
+  "database_samples_per_class": 28,
+  "query_samples_per_class": 8,
+  "adaptation_samples_per_class": 18,
+  "noise_std": 0.7,
+  "drift_strength": 0.22,
+  "map_cutoff": 50,
+  "itq_iterations": 35,
+  "methods": [
+    "LSH-Fixed",
+    "ITQ-Static",
+    "ITQ-Adaptive"
+  ],
+  "disclosure": "Synthetic CIFAR-100-style feature stream; no claim is made that these are results on the actual CIFAR-100 dataset."
+}
+

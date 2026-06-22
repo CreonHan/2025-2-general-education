@@ -1,0 +1,65 @@
+[
+  {
+    "idea_id": "TCM-Prompt-Engineering-2026",
+    "title": "Empirical Study of Multi-Stage Prompting in LLM-Based Traditional Chinese Medicine Dialectical Reasoning",
+    "background": "Traditional Chinese Medicine (TCM) diagnosis relies on complex dialectical reasoning (辨证论治). While LLMs show promise, single-step prompts often lead to incorrect syndrome identification due to lack of intermediate logical chains.",
+    "hypothesis": "Breaking down the TCM dialectical reasoning into three sequential stages (Information Extraction -> Pathogenesis Inference -> Syndrome Diagnosis) using Chain-of-Thought (CoT) and Few-Shot examples will improve syndrome diagnosis accuracy and F1 score by more than 15% compared to single-step zero-shot prompting.",
+    "dataset": "CHIP-2024 TCM Dialectical Reasoning dataset (TCMEval-SDT), containing clinical case texts, golden pathogenesis labels, and standard syndrome diagnoses.",
+    "experimental_setup": {
+      "metric": ["Accuracy", "Macro-F1", "F1 for top 10 syndromes", "Logical Consistency Rate"],
+      "baseline": "Zero-shot direct prompting (Ask LLM to output syndrome directly from clinical text).",
+      "proposed_method": "Multi-stage chain-of-thought prompting pipeline (Step 1: extract symptoms; Step 2: infer pathogenesis; Step 3: select syndrome based on Step 1 & 2).",
+      "model_to_test": ["Qwen-2.5-7B-Instruct", "GPT-4o-mini", "GLM-4-Flash"]
+    },
+    "paper_outline": {
+      "Abstract": "Summary of multi-stage prompting on TCM reasoning, key findings and F1 improvements.",
+      "Introduction": "Introduction to TCM AI, limits of single-step reasoning, and our contribution.",
+      "Methodology": "Detailed description of the 3-stage prompting framework and prompt design templates.",
+      "Experiments": "Experimental settings, dataset details, tables comparing baseline vs proposed method across models.",
+      "Discussion": "Analysis of failure cases, error analysis on pathogenesis inference, and safety guidelines for clinical AI.",
+      "Conclusion": "Summary and future directions in clinical LLM reasoning."
+    }
+  },
+  {
+    "idea_id": "Concept-Drift-Hashing-2026",
+    "title": "Adaptive Deep Hashing for Dynamic Content-Based Image Retrieval under Concept Drift",
+    "background": "Traditional image hashing methods assume static data distributions. In real-world streams, new image categories emerge or existing category distributions shift (concept drift), leading to severe degradation in retrieval precision.",
+    "hypothesis": "An online hashing method that dynamically adjusts hash projection weights using a sliding-window reconstruction loss can maintain high retrieval precision (mAP) under concept drift with sub-linear update time complexity compared to full retraining.",
+    "dataset": "CIFAR-100 stream dataset simulated with synthetic concept drift (gradually introducing 10 new classes every 1000 steps).",
+    "experimental_setup": {
+      "metric": ["mean Average Precision (mAP@50)", "Training/Update Time per Batch", "Memory footprint"],
+      "baseline": "Static ITQ (Iterative Quantization) and standard Locality Sensitive Hashing (LSH).",
+      "proposed_method": "Adaptive Online Hashing (AOH) using a sliding memory queue and local gradient updates to adjust the projection matrix.",
+      "model_to_test": ["Custom PyTorch Online Hashing Network", "Scikit-learn PCA-ITQ online pipeline"]
+    },
+    "paper_outline": {
+      "Abstract": "Introduction to concept drift in retrieval, description of the online adaptive hashing approach, and empirical results.",
+      "Introduction": "Importance of content-based retrieval in dynamic environments, shortcomings of static hashing, and overview of our proposed algorithm.",
+      "Methodology": "Mathematical formulation of adaptive projection updates, optimization goal, and online complexity analysis.",
+      "Experiments": "Setup of simulated concept drift, curves of mAP@50 over time steps, comparison tables of computation time.",
+      "Discussion": "Trade-offs between update frequency and retrieval accuracy; how hash code length affects robustness to drift.",
+      "Conclusion": "Key findings and future work on cross-modal online retrieval."
+    }
+  },
+  {
+    "idea_id": "VLM-Industrial-Circle-Detection-2026",
+    "title": "Robustness Evaluation of Vision-Language Models in Industrial Part Circle Detection under Prompt Perturbations",
+    "background": "Industrial automated visual inspection requires high precision. While VLMs (like GPT-4o, Gemini 1.5 Pro) have zero-shot visual detection capabilities, they are highly sensitive to prompt wording, lighting artifacts, and noise.",
+    "hypothesis": "Integrating edge-assisted visual cues (Hough transform overlays) into the input image combined with a Structured-Output JSON VLM prompt increases shape-counting accuracy by 25% and reduces hallucinated coordinate coordinates.",
+    "dataset": "Synthetic Industrial Washer and Flange Dataset (generated with PIL/matplotlib containing various circles, blur, and lighting noise).",
+    "experimental_setup": {
+      "metric": ["Circle Count Accuracy", "Intersection-over-Union (IoU) of detected circle boundaries", "Prompt Sensitivity Score"],
+      "baseline": "Zero-shot VLM prompting with raw image (e.g., 'How many circles are in this image? List coordinates').",
+      "proposed_method": "Visual-Prompt hybrid workflow: Run Hough transform locally, draw semi-transparent overlays on the image, and query the VLM using structured JSON prompt schemas.",
+      "model_to_test": ["GPT-4o", "Qwen-2.5-VL-7B-Instruct", "Doubao-Vision"]
+    },
+    "paper_outline": {
+      "Abstract": "VLM application in industrial inspection, prompt robustness analysis, and the superiority of edge-assisted visual prompting.",
+      "Introduction": "Visual quality control in manufacturing, traditional CV (Hough transform) vs modern VLM, and the motivation to combine them.",
+      "Methodology": "The pipeline of Hough-assisted visual prompting, prompt perturbation design, and structured output formatting.",
+      "Experiments": "Results of VLM circle detection with and without Hough overlays, performance across different noise levels, and prompt wording variations.",
+      "Discussion": "Why VLMs struggle with pixel-level coordinate estimation, and how physical edge features can ground the VLM attention.",
+      "Conclusion": "Practical recommendations for VLM deployment in industrial inspection."
+    }
+  }
+]

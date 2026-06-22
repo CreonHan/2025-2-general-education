@@ -1,0 +1,20 @@
+PS> D:\anaconda\python.exe run_vit_smoke.py
+MLLM_from_scratch_with_extension: ViT CPU smoke run
+PyTorch version: 2.9.0+cpu
+Device: cpu
+Input shape: (4, 3, 32, 32)
+Patch grid: 8 x 8, token sequence: 64 patches + 1 CLS
+Logits shape: (4, 10)
+Predicted class indices: [5, 5, 0, 0]
+Cross-entropy loss: 2.359664
+Trainable parameters: 281,482
+Patch projection gradient available: True
+Forward + backward elapsed: 0.096 s
+RESULT: PASS
+
+PS> D:\anaconda\python.exe -m tests.test_attention
+All attention tests passed!
+PS> D:\anaconda\python.exe -m tests.test_blocks
+All block tests passed!
+PS> D:\anaconda\python.exe -m tests.test_transformer
+All Transformer model tests passed!

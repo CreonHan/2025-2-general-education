@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "pdf": "output\\pdf\\生成的论文.pdf",
+  "page_count": 5,
+  "page_text_lengths": [
+    3224,
+    2350,
+    177,
+    1363,
+    2023
+  ],
+  "missing_artifacts": [],
+  "missing_sections": [],
+  "rendered_pages": [
+    "tmp\\pdfs\\paper-page-01.png",
+    "tmp\\pdfs\\paper-page-02.png",
+    "tmp\\pdfs\\paper-page-03.png",
+    "tmp\\pdfs\\paper-page-04.png",
+    "tmp\\pdfs\\paper-page-05.png"
+  ],
+  "checks": [
+    "required submission artifacts exist",
+    "PDF opens and text can be extracted",
+    "required academic sections are present",
+    "no page is textually blank",
+    "all pages rendered to PNG for visual inspection"
+  ]
+}
