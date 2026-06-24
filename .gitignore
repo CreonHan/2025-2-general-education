@@ -31,3 +31,6 @@ Desktop.ini
 ~$*
 *.tmp
 *.bak
+
+# Oversized local render not tracked in GitHub repository
+作业1/大唐不夜城video.mp4
